@@ -1,0 +1,63 @@
+/* Google Fonts are loaded via non-blocking <link> tags in index.html */
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, "Georgia", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Elegant Dark theme palette */
+  --color-gold-accent: #c5a059;
+  --color-veridian-dark: #121613;
+  --color-veridian-green: #2a5a48;
+  --color-bg-dark: #0a0c0a;
+  --color-card-dark: #151815;
+  --color-text-light: #f8f8f8;
+  --color-text-dim: #94a3b8;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #0a0c0a; /* Elegant Dark base bg */
+  color: #f8f8f8; /* Primary text */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* High-fidelity custom scrollbar for elite elegant experience */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #111411;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a5a48;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a059;
+}
+
+/* Base custom class additions */
+.roundedAndShadow {
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgba(10, 12, 10, 0.4);
+}
+
+.fade-in {
+  animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
