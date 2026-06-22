@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { useWishlist } from '../context/PatronWishlistContext';
 import { Menu, X, Heart } from 'lucide-react';
 
-const Navbar: React.FC = () => {
+const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { curatedArtworks } = useWishlist();
 
@@ -20,7 +20,6 @@ const Navbar: React.FC = () => {
   return (
     <nav className="sticky top-0 z-50 bg-[#0a0c0a]/95 backdrop-blur-md border-b border-white/10 shadow-xs">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        {/* Fine Art Branded Logo */}
         <Link 
           to="/" 
           onClick={closeMenu}
@@ -34,7 +33,6 @@ const Navbar: React.FC = () => {
           </span>
         </Link>
 
-        {/* Desktop link navigation */}
         <ul className="hidden md:flex items-center space-x-10">
           <li>
             <NavLink to="/" className={activeStyle}>
@@ -78,7 +76,6 @@ const Navbar: React.FC = () => {
           </li>
         </ul>
 
-        {/* Accessible mobile control */}
         <button
           onClick={toggleMenu}
           className="md:hidden p-2 text-stone-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-gold-accent rounded"
@@ -89,7 +86,6 @@ const Navbar: React.FC = () => {
         </button>
       </div>
 
-      {/* Responsive mobile drawer overlay */}
       <div 
         className={`md:hidden absolute top-20 left-0 w-full bg-[#151815] border-b border-white/10 shadow-md transition-all duration-350 ease-in-out ${
           isOpen ? 'opacity-100 translate-y-0 visible' : 'opacity-0 -translate-y-4 invisible pointer-events-none'

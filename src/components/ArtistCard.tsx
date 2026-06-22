@@ -1,4 +1,4 @@
-import React from 'react';
+import { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { Artist } from '../types';
 import { ArrowRight } from 'lucide-react';
@@ -7,7 +7,7 @@ interface ArtistCardProps {
   artist: Artist;
 }
 
-const ArtistCard: React.FC<ArtistCardProps> = ({ artist }) => {
+const ArtistCard: FC<ArtistCardProps> = ({ artist }) => {
   return (
     <div className="bg-card-dark border border-white/5 rounded-xl overflow-hidden shadow-lg transition-all duration-300 hover:shadow-xl hover:border-gold-accent/30">
       <div className="relative h-64 bg-[#0c0e0c] overflow-hidden">

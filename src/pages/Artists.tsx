@@ -1,11 +1,10 @@
-import React from 'react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useArtists } from '../hooks/useArtists';
 import ArtistCard from '../components/ArtistCard';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
 
-const Artists: React.FC = () => {
+const Artists = () => {
   useDocumentTitle('Artists');
 
   const { artists, loading, error, retry } = useArtists();
@@ -13,7 +12,6 @@ const Artists: React.FC = () => {
   return (
     <div className="fade-in bg-bg-dark min-h-screen py-16">
       <div className="max-w-7xl mx-auto px-6">
-        {/* Editorial style page header */}
         <header className="text-center space-y-3 mb-16 max-w-2xl mx-auto">
           <span className="font-mono text-xs text-gold-accent tracking-[0.25em] uppercase font-bold block animate-pulse">
             Veridian Guild Roll
@@ -27,7 +25,6 @@ const Artists: React.FC = () => {
           <div className="h-[2px] w-12 bg-gold-accent mx-auto mt-6"></div>
         </header>
 
-        {/* Dynamic status feedback or complete grid presentation */}
         {loading ? (
           <LoadingSpinner />
         ) : error ? (

@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import { useState, FormEvent, ChangeEvent } from 'react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { Mail, Phone, MapPin, Clock, CheckCircle } from 'lucide-react';
 
-const Contact: React.FC = () => {
+const Contact = () => {
   useDocumentTitle('Contact');
 
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -13,7 +13,7 @@ const Contact: React.FC = () => {
     return /\S+@\S+\.\S+/.test(email);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     const newErrors = { name: '', email: '', message: '' };
     let isValid = true;
@@ -44,7 +44,7 @@ const Contact: React.FC = () => {
     }
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { id, value } = e.target;
     setFormData((prev) => ({ ...prev, [id]: value }));
     setErrors((prev) => ({ ...prev, [id]: '' }));
@@ -53,7 +53,6 @@ const Contact: React.FC = () => {
   return (
     <div className="fade-in bg-bg-dark min-h-screen py-16">
       <div className="max-w-7xl mx-auto px-6">
-        {/* Page title */}
         <header className="text-center space-y-3 mb-16 max-w-2xl mx-auto">
           <span className="font-mono text-xs text-gold-accent tracking-[0.25em] uppercase font-bold block animate-pulse">
             Curator Desk
@@ -68,14 +67,12 @@ const Contact: React.FC = () => {
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mt-8">
-          {/* Gallery Contact Information Cards - Span 5 */}
           <div className="lg:col-span-5 bg-card-dark text-stone-100 p-8 md:p-10 border border-white/5 rounded-2xl shadow-lg space-y-8">
             <h2 className="font-serif text-2xl font-bold text-white tracking-wide border-b border-white/10 pb-4">
               Veridian Plaza
             </h2>
 
             <div className="space-y-6">
-              {/* Address */}
               <div className="flex items-start space-x-4">
                 <div className="p-2.5 bg-bg-dark border border-white/5 rounded-md text-gold-accent shrink-0">
                   <MapPin size={18} />
@@ -91,7 +88,6 @@ const Contact: React.FC = () => {
                 </div>
               </div>
 
-              {/* Phone */}
               <div className="flex items-start space-x-4">
                 <div className="p-2.5 bg-bg-dark border border-white/5 rounded-md text-gold-accent shrink-0">
                   <Phone size={18} />
@@ -106,7 +102,6 @@ const Contact: React.FC = () => {
                 </div>
               </div>
 
-              {/* Email */}
               <div className="flex items-start space-x-4">
                 <div className="p-2.5 bg-bg-dark border border-white/5 rounded-md text-gold-accent shrink-0">
                   <Mail size={18} />
@@ -123,7 +118,6 @@ const Contact: React.FC = () => {
                 </div>
               </div>
 
-              {/* Curation Access hours */}
               <div className="flex items-start space-x-4">
                 <div className="p-2.5 bg-bg-dark border border-white/5 rounded-md text-gold-accent shrink-0">
                   <Clock size={18} />
@@ -142,7 +136,6 @@ const Contact: React.FC = () => {
             </div>
           </div>
 
-          {/* Interactive Form Block - Span 7 */}
           <div className="lg:col-span-7 bg-card-dark p-8 md:p-10 border border-white/5 rounded-2xl shadow-lg">
             {isSubmitted ? (
               <div className="text-center py-12 px-4 space-y-4 fade-in">
@@ -170,7 +163,6 @@ const Contact: React.FC = () => {
                   Inquiry Application
                 </h3>
 
-                {/* Name */}
                 <div className="space-y-1.5">
                   <label htmlFor="name" className="block text-xs font-mono uppercase tracking-wider text-stone-400 font-semibold">
                     Full Name
@@ -189,7 +181,6 @@ const Contact: React.FC = () => {
                   {errors.name && <p className="text-red-400 text-xs font-mono">{errors.name}</p>}
                 </div>
 
-                {/* Email */}
                 <div className="space-y-1.5">
                   <label htmlFor="email" className="block text-xs font-mono uppercase tracking-wider text-stone-400 font-semibold">
                     Email Address
@@ -208,7 +199,6 @@ const Contact: React.FC = () => {
                   {errors.email && <p className="text-red-400 text-xs font-mono">{errors.email}</p>}
                 </div>
 
-                {/* Message */}
                 <div className="space-y-1.5">
                   <label htmlFor="message" className="block text-xs font-mono uppercase tracking-wider text-stone-400 font-semibold">
                     Inquiry Statement
@@ -227,7 +217,6 @@ const Contact: React.FC = () => {
                   {errors.message && <p className="text-red-400 text-xs font-mono">{errors.message}</p>}
                 </div>
 
-                {/* Submit button */}
                 <button
                   type="submit"
                   className="w-full py-4 bg-veridian-green text-white font-mono text-xs font-bold uppercase tracking-widest rounded-sm hover:bg-veridian-green/85 shadow-md hover:shadow-lg transition-all duration-200 active:scale-98 cursor-pointer"

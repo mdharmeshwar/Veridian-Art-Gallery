@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useArtists } from '../hooks/useArtists';
@@ -9,7 +9,7 @@ import ErrorMessage from '../components/ErrorMessage';
 import WishlistButton from '../components/WishlistButton';
 import { ChevronLeft, MapPin, Mail, Calendar, Palette, Expand, X } from 'lucide-react';
 
-const ArtworkDetail: React.FC = () => {
+const ArtworkDetail = () => {
   const { artworkId } = useParams<{ artworkId: string }>();
   const idNum = parseInt(artworkId || '0', 10);
 
@@ -87,7 +87,6 @@ const ArtworkDetail: React.FC = () => {
   return (
     <div className="fade-in bg-bg-dark min-h-screen">
 
-      {/* ── Back nav ── */}
       <div className="max-w-7xl mx-auto px-6 pt-10 pb-4">
         <Link
           to="/"
@@ -98,13 +97,9 @@ const ArtworkDetail: React.FC = () => {
         </Link>
       </div>
 
-      {/* ══════════════════════════════════════════════
-          SECTION 1 — Full portrait artwork
-      ══════════════════════════════════════════════ */}
       <section className="max-w-7xl mx-auto px-6 pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
 
-          {/* Artwork image — tall portrait */}
           <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-[#0c0e0c] group">
             <img
               src={displayImage}
@@ -114,7 +109,6 @@ const ArtworkDetail: React.FC = () => {
               style={{ aspectRatio: '3/4', maxHeight: '80vh' }}
             />
 
-            {/* Fullscreen button — appears on hover */}
             <button
               onClick={openLightbox}
               aria-label="View artwork fullscreen"
@@ -124,7 +118,6 @@ const ArtworkDetail: React.FC = () => {
               <span>Fullscreen</span>
             </button>
 
-            {/* Wishlist overlay */}
             <div className="absolute top-4 right-4 z-10">
               <WishlistButton
                 id={artwork.artworkId}
@@ -133,13 +126,11 @@ const ArtworkDetail: React.FC = () => {
                 artistId={artwork.artistId}
               />
             </div>
-            {/* Location badge */}
             <div className="absolute bottom-4 left-4 bg-[#0a0c0a]/90 text-[10px] text-gold-accent px-3 py-1.5 font-mono tracking-wider uppercase rounded-sm border border-white/10">
               {artwork.location}
             </div>
           </div>
 
-          {/* Artwork metadata — sticky alongside image */}
           <div className="lg:sticky lg:top-24 space-y-8 pt-2">
             <div className="space-y-3">
               <span className="font-mono text-xs uppercase tracking-widest text-gold-accent font-bold">
@@ -174,7 +165,6 @@ const ArtworkDetail: React.FC = () => {
               </div>
             </div>
 
-            {/* Artist preview chip */}
             {artist && (
               <Link
                 to={`/artists/${artist.artistId}`}
@@ -201,9 +191,6 @@ const ArtworkDetail: React.FC = () => {
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════
-          SECTION 2 — Artist details
-      ══════════════════════════════════════════════ */}
       {artist && (
         <section className="bg-[#0d0f0d] border-t border-white/5 py-16">
           <div className="max-w-7xl mx-auto px-6">
@@ -214,7 +201,6 @@ const ArtworkDetail: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
-              {/* Portrait */}
               <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-[#0c0e0c] shadow-xl">
                 <img
                   src={artist.profileImageUrl}
@@ -223,7 +209,6 @@ const ArtworkDetail: React.FC = () => {
                 />
               </div>
 
-              {/* Bio */}
               <div className="md:col-span-2 space-y-6 flex flex-col justify-center">
                 <div>
                   <span className="font-mono text-xs uppercase tracking-widest text-gold-accent font-bold">
@@ -279,9 +264,6 @@ const ArtworkDetail: React.FC = () => {
         </section>
       )}
 
-      {/* ══════════════════════════════════════════════
-          SECTION 3 — Artist's other works
-      ══════════════════════════════════════════════ */}
       {artistWorks.length > 0 && (
         <section className="bg-bg-dark border-t border-white/5 py-16">
           <div className="max-w-7xl mx-auto px-6">
@@ -318,9 +300,6 @@ const ArtworkDetail: React.FC = () => {
         </section>
       )}
 
-      {/* ══════════════════════════════════════════════
-          LIGHTBOX — Fullscreen image overlay
-      ══════════════════════════════════════════════ */}
       {lightboxOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center"
@@ -331,7 +310,6 @@ const ArtworkDetail: React.FC = () => {
           }}
           onClick={closeLightbox}
         >
-          {/* Close button */}
           <button
             onClick={closeLightbox}
             aria-label="Close fullscreen view"
@@ -340,7 +318,6 @@ const ArtworkDetail: React.FC = () => {
             <X size={18} />
           </button>
 
-          {/* Title bar */}
           <div className="absolute top-5 left-1/2 -translate-x-1/2 text-center pointer-events-none">
             <p className="font-serif text-white font-bold text-sm tracking-wide">{artwork.artworkTitle}</p>
             <p className="font-mono text-[10px] text-gold-accent uppercase tracking-widest mt-0.5">{artwork.medium} · {artwork.year}</p>
@@ -355,7 +332,6 @@ const ArtworkDetail: React.FC = () => {
             style={{ animation: 'scaleIn 0.25s cubic-bezier(0.34,1.56,0.64,1)' }}
           />
 
-          {/* Keyboard hint */}
           <div className="absolute bottom-5 left-1/2 -translate-x-1/2 font-mono text-[10px] text-stone-500 uppercase tracking-widest pointer-events-none">
             Press <kbd className="px-1.5 py-0.5 bg-white/10 rounded text-stone-400">Esc</kbd> or click outside to close
           </div>

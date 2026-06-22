@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useArtworks } from '../hooks/useArtworks';
@@ -8,7 +8,7 @@ import FeaturedExhibitionCard from '../components/FeaturedExhibitionCard';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
 
-const Exhibitions: React.FC = () => {
+const Exhibitions = () => {
   useDocumentTitle('Exhibitions');
 
   const { artworks, loading, error, retry } = useArtworks(40);
@@ -44,9 +44,7 @@ const Exhibitions: React.FC = () => {
 
   return (
     <div className="fade-in bg-bg-dark min-h-screen">
-      {/* Premium Hero Banner Section */}
       <header className="relative bg-[#0a0c0a] text-white min-h-[550px] flex items-center justify-center overflow-hidden border-b border-white/10">
-        {/* Soft atmospheric painting canvas background */}
         <div className="absolute inset-0 z-0 opacity-20 bg-[url('/hero_bg.png')] bg-cover bg-center"></div>
         <div className="absolute inset-0 bg-radial-gradient from-transparent to-[#0a0c0a]/95 z-0"></div>
 
@@ -77,7 +75,6 @@ const Exhibitions: React.FC = () => {
         </div>
       </header>
 
-      {/* Featured Curated Exhibitions Section */}
       <section className="max-w-7xl mx-auto px-6 py-20 bg-bg-dark">
         <div className="text-center md:text-left space-y-2 mb-12">
           <span className="font-mono text-xs text-gold-accent uppercase tracking-widest font-bold">
@@ -116,7 +113,6 @@ const Exhibitions: React.FC = () => {
         </div>
       </section>
 
-      {/* Current Masterpiece Collection Grid */}
       <section ref={collectionRef} className="bg-veridian-dark border-t border-white/5 py-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col md:flex-row items-center justify-between border-b border-white/10 pb-8 mb-12 gap-6">
@@ -129,7 +125,6 @@ const Exhibitions: React.FC = () => {
               </h2>
             </div>
 
-            {/* Quick tag switcher */}
             <div className="flex flex-wrap justify-center gap-2">
               {['All Masterpieces', 'Modern Masters', 'Contemporary Visions', 'Timeless Classics'].map((t) => (
                 <button
@@ -147,7 +142,6 @@ const Exhibitions: React.FC = () => {
             </div>
           </div>
 
-          {/* Loading, Error states or clean custom artwork maps */}
           {loading ? (
             <LoadingSpinner />
           ) : error ? (
@@ -159,7 +153,6 @@ const Exhibitions: React.FC = () => {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
               {filteredList.map((artwork) => {
-                // Find artist name mapped to the artwork or fallback to studio master
                 const matchedArtist = artists.find((a) => a.artistId === artwork.artistId);
                 return (
                   <ArtworkCard

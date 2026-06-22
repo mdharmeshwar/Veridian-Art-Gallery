@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState, FC } from 'react';
 import { Artwork } from '../types';
 import WishlistButton from './WishlistButton';
 import { Link } from 'react-router-dom';
@@ -8,10 +8,9 @@ interface ArtworkCardProps {
   artistName?: string;
 }
 
-const ArtworkCard: React.FC<ArtworkCardProps> = ({ artwork, artistName }) => {
+const ArtworkCard: FC<ArtworkCardProps> = ({ artwork, artistName }) => {
   const [imageError, setImageError] = useState(false);
 
-  // Fallback to first local artwork if image is broken/missing
   const displayImage = imageError 
     ? '/artworks/art-1.jpg'
     : artwork.artworkThumbnail;
@@ -29,7 +28,6 @@ const ArtworkCard: React.FC<ArtworkCardProps> = ({ artwork, artistName }) => {
           />
         </Link>
         
-        {/* Floating Wishlist triggers */}
         <div className="absolute top-3 right-3 z-10">
           <WishlistButton
             id={artwork.artworkId}
@@ -39,7 +37,6 @@ const ArtworkCard: React.FC<ArtworkCardProps> = ({ artwork, artistName }) => {
           />
         </div>
 
-        {/* Gallery location badge on image tag */}
         <div className="absolute bottom-3 left-3 bg-[#0a0c0a]/90 text-[10px] text-gold-accent px-2.5 py-1 font-mono tracking-wider uppercase rounded-sm border border-white/10 pointer-events-none">
           {artwork.location}
         </div>

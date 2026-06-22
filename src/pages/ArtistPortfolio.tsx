@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useArtists } from '../hooks/useArtists';
@@ -8,7 +8,7 @@ import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
 import { Mail, ChevronLeft, MapPin } from 'lucide-react';
 
-const ArtistPortfolio: React.FC = () => {
+const ArtistPortfolio = () => {
   const { artistId } = useParams<{ artistId: string }>();
   const idNum = parseInt(artistId || '0', 10);
 
@@ -17,11 +17,9 @@ const ArtistPortfolio: React.FC = () => {
 
   const [artistNameState, setArtistNameState] = useState<string>('Artist Portfolio');
 
-  // Find targeted content
   const activeArtist = artists.find((a) => a.artistId === idNum);
   const artistWorks = artworks.filter((art) => art.artistId === idNum);
 
-  // Set page headers whenever the artist resolves
   useEffect(() => {
     if (activeArtist) {
       setArtistNameState(`Artist: ${activeArtist.artistName}`);
@@ -77,7 +75,6 @@ const ArtistPortfolio: React.FC = () => {
   return (
     <div className="fade-in bg-bg-dark min-h-screen py-12 md:py-16">
       <div className="max-w-7xl mx-auto px-6">
-        {/* Back Link */}
         <Link
           to="/artists"
           className="inline-flex items-center space-x-1.5 text-stone-400 hover:text-gold-accent text-xs font-mono uppercase tracking-wider mb-8 group"
@@ -86,9 +83,7 @@ const ArtistPortfolio: React.FC = () => {
           <span>Artists Registry</span>
         </Link>
 
-        {/* Artist detailed Profile Banner */}
         <header className="bg-card-dark border border-white/5 rounded-2xl overflow-hidden p-6 md:p-10 shadow-lg mb-16 grid grid-cols-1 md:grid-cols-3 gap-10">
-          {/* Portrait frame */}
           <div className="aspect-[4/5] w-full rounded-xl overflow-hidden bg-[#0c0e0c] shadow-md relative">
             <img
               src={activeArtist.profileImageUrl}
@@ -97,7 +92,6 @@ const ArtistPortfolio: React.FC = () => {
             />
           </div>
 
-          {/* Biography details layout */}
           <div className="md:col-span-2 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
@@ -114,12 +108,10 @@ const ArtistPortfolio: React.FC = () => {
                 </span>
               </div>
 
-              {/* Catchphrase Blockquote */}
               <blockquote className="border-l-4 border-veridian-green pl-4 italic text-stone-350 text-sm md:text-base">
                 "{activeArtist.artistDescription}"
               </blockquote>
 
-              {/* Biography text info */}
               <div className="space-y-3 pt-2">
                 <h4 className="font-mono text-xs uppercase text-stone-450 font-semibold tracking-wider">
                   Biography & Creative Stance
@@ -131,7 +123,6 @@ const ArtistPortfolio: React.FC = () => {
               </div>
             </div>
 
-            {/* Address and Interactive Contacts */}
             <div className="pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-stone-400">
               <span className="flex items-center space-x-2">
                 <MapPin size={14} className="text-gold-accent" />
@@ -149,7 +140,6 @@ const ArtistPortfolio: React.FC = () => {
           </div>
         </header>
 
-        {/* Featured Artistic works grid */}
         <section>
           <div className="border-b border-white/10 pb-4 mb-8">
             <h2 className="font-serif text-2xl font-bold text-white">
@@ -161,7 +151,7 @@ const ArtistPortfolio: React.FC = () => {
           </div>
 
           {artistWorks.length === 0 ? (
-            <p className="text-center font-mono text-xs text-stone-450 py-16 bg-card-dark border border-white/5 rounded-xl">
+            <p className="text-center font-mono text-xs text-stone-455 py-16 bg-card-dark border border-white/5 rounded-xl">
               No individual paintings are registered in this curator corridor. Let's browse catalog updates.
             </p>
           ) : (

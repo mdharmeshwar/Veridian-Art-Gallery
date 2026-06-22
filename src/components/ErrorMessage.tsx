@@ -1,4 +1,3 @@
-import React from 'react';
 import { AlertCircle, RotateCcw } from 'lucide-react';
 
 interface ErrorMessageProps {
@@ -6,7 +5,7 @@ interface ErrorMessageProps {
   onRetry?: () => void;
 }
 
-const ErrorMessage: React.FC<ErrorMessageProps> = ({ message, onRetry }) => {
+const ErrorMessage = ({ message, onRetry }: ErrorMessageProps) => {
   return (
     <div className="flex flex-col items-center justify-center py-16 px-6 text-center max-w-md mx-auto space-y-4">
       <div className="p-3 bg-red-950/30 text-red-400 rounded-full border border-red-900/20">

@@ -1,4 +1,3 @@
-import React from 'react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useWishlist } from '../context/PatronWishlistContext';
 import { useArtists } from '../hooks/useArtists';
@@ -7,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { Compass, ShoppingBag } from 'lucide-react';
 import { Artwork } from '../types';
 
-const Wishlist: React.FC = () => {
+const Wishlist = () => {
   useDocumentTitle('Patron Wishlist');
 
   const { curatedArtworks } = useWishlist();
@@ -16,7 +15,6 @@ const Wishlist: React.FC = () => {
   return (
     <div className="fade-in bg-bg-dark min-h-screen py-16">
       <div className="max-w-7xl mx-auto px-6">
-        {/* Editorial style page header */}
         <header className="text-center space-y-3 mb-16 max-w-2xl mx-auto">
           <span className="font-mono text-xs text-gold-accent tracking-[0.25em] uppercase font-bold block animate-pulse">
             Private Vault
@@ -30,7 +28,6 @@ const Wishlist: React.FC = () => {
           <div className="h-[2px] w-12 bg-gold-accent mx-auto mt-6"></div>
         </header>
 
-        {/* Empty State vs. Master list presentation */}
         {curatedArtworks.length === 0 ? (
           <div className="max-w-md mx-auto text-center bg-card-dark border border-white/5 rounded-2xl p-10 md:p-12 shadow-lg space-y-6">
             <div className="p-4 bg-bg-dark border border-white/5 rounded-full inline-flex text-stone-400">
@@ -80,7 +77,6 @@ const Wishlist: React.FC = () => {
                   location: "Private Collector Hall"
                 };
 
-                // Retrieve the mapped author name
                 const matchedArtist = artists.find((a) => a.artistId === item.artistId);
 
                 return (

@@ -1,14 +1,12 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { Heart } from 'lucide-react';
 
-const Footer: React.FC = () => {
+const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="bg-[#040504] text-stone-450 py-16 border-t border-white/5 mt-auto">
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
-        {/* Gallery Intro columns */}
         <div className="space-y-4 md:col-span-2">
           <Link to="/" className="font-serif text-lg font-bold text-white tracking-widest uppercase">
             Veridian <span className="text-gold-accent font-sans font-light text-sm">COLLECTIVE</span>
@@ -21,7 +19,6 @@ const Footer: React.FC = () => {
           </p>
         </div>
 
-        {/* Directory links */}
         <div>
           <h4 className="font-mono text-xs uppercase text-white tracking-widest font-semibold mb-4">
             Navigation
@@ -42,7 +39,6 @@ const Footer: React.FC = () => {
           </ul>
         </div>
 
-        {/* Studio hours */}
         <div>
           <h4 className="font-mono text-xs uppercase text-white tracking-widest font-semibold mb-4">
             Visiting Hours
@@ -64,7 +60,6 @@ const Footer: React.FC = () => {
         </div>
       </div>
 
-      {/* Branded Footer strip */}
       <div className="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-xs text-stone-550 gap-4">
         <p>© {currentYear} Veridian Gallery Collective. Designed for premium arts patronage.</p>
         <p className="flex items-center space-x-1">

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, ReactNode, FC } from 'react';
 
 export interface WishlistItem {
   id: number;
@@ -16,10 +16,9 @@ interface PatronWishlistContextType {
 
 const PatronWishlistContext = createContext<PatronWishlistContextType | undefined>(undefined);
 
-export const PatronWishlistProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+export const PatronWishlistProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const STORAGE_KEY = 'VeridianGalleryPatronWishlist';
 
-  // Load state on startup securely from LocalStorage
   const [curatedArtworks, setCuratedArtworks] = useState<WishlistItem[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -30,7 +29,6 @@ export const PatronWishlistProvider: React.FC<{ children: ReactNode }> = ({ chil
     }
   });
 
-  // Save to LocalStorage after every change
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(curatedArtworks));

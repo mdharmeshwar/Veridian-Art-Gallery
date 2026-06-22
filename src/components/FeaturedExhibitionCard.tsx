@@ -1,5 +1,3 @@
-import React from 'react';
-
 interface FeaturedExhibitionCardProps {
   title: string;
   description: string;
@@ -8,26 +6,23 @@ interface FeaturedExhibitionCardProps {
   onExplore?: () => void;
 }
 
-const FeaturedExhibitionCard: React.FC<FeaturedExhibitionCardProps> = ({
+const FeaturedExhibitionCard = ({
   title,
   description,
   artworkCount,
   imageUrl,
   onExplore,
-}) => {
+}: FeaturedExhibitionCardProps) => {
   return (
     <div className="relative group rounded-xl overflow-hidden shadow-sm aspect-[16/10] min-h-[250px] bg-stone-900">
-      {/* Background curated photo */}
       <img
         src={imageUrl}
         alt={`Featured exhibition category: ${title}`}
         className="absolute inset-0 w-full h-full object-cover opacity-60 transition-transform duration-700 ease-out group-hover:scale-103"
         loading="lazy"
       />
-      {/* Gradient fade layer */}
       <div className="absolute inset-x-0 bottom-0 top-0 bg-gradient-to-t from-stone-950 via-stone-950/40 to-stone-950/10 transition-opacity group-hover:opacity-90"></div>
 
-      {/* Narrative content block */}
       <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 flex flex-col justify-end text-left z-10">
         <span className="font-mono text-[9px] uppercase tracking-widest text-gold-accent font-bold">
           Featured Exhibition • {artworkCount} Artworks

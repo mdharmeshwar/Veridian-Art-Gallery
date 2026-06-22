@@ -1,9 +1,8 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { HelpCircle, ChevronRight } from 'lucide-react';
 
-const GalleryNotFound: React.FC = () => {
+const GalleryNotFound = () => {
   useDocumentTitle('404');
 
   return (

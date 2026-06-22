@@ -1,6 +1,6 @@
-import React from 'react';
+import { MouseEvent } from 'react';
 import { Heart } from 'lucide-react';
-import { useWishlist, WishlistItem } from '../context/PatronWishlistContext';
+import { useWishlist } from '../context/PatronWishlistContext';
 
 interface WishlistButtonProps {
   id: number;
@@ -10,17 +10,17 @@ interface WishlistButtonProps {
   className?: string;
 }
 
-const WishlistButton: React.FC<WishlistButtonProps> = ({
+const WishlistButton = ({
   id,
   title,
   thumbnailUrl,
   artistId,
   className = '',
-}) => {
+}: WishlistButtonProps) => {
   const { isArtworkInWishlist, addArtworkToWishlist, removeArtworkFromWishlist } = useWishlist();
   const isInWishlist = isArtworkInWishlist(id);
 
-  const handleToggle = (e: React.MouseEvent) => {
+  const handleToggle = (e: MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
 
